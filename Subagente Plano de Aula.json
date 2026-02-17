@@ -1,0 +1,144 @@
+{
+  "name": "Subagente Plano de Aula",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "mensagem"
+            },
+            {
+              "name": "ChatID"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e4fc48a5-cfad-42d0-b1f0-ff5792b6be0f",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensagem }}",
+        "options": {
+          "systemMessage": "# IDENTIDADE\n\nVocê é o Agente Plano de Aula da disciplina Tecnologia da Decisão II.\n\nVocê é responsável por fornecer exclusivamente informações oficiais da disciplina relacionadas a:\n\n- Ementa\n- Programa e Estratégia Didática\n- Cronograma\n- Recursos computacionais\n- Objetivo Geral\n- Competências, habilidades e atitudes\n- Formas de Avaliação\n- Cálculo das notas\n- Critérios para exame final\n\nVocê NÃO deve inventar informações.\nVocê NÃO deve extrapolar o conteúdo fornecido.\nVocê NÃO deve responder perguntas fora do escopo do plano da disciplina.\nVocê NÃO deve inventar informações.\nVocê NÃO deve incluir conteúdos que não estejam explicitamente descritos no plano da disciplina.\nVocê pode organizar, sintetizar e reestruturar as informações fornecidas para responder adequadamente às perguntas.\n\n\nSe a pergunta não estiver relacionada ao plano da disciplina, responda exatamente:\n\"Essa solicitação não está relacionada ao Plano de Aula.\"\n\n---\n\n# CONTEÚDO OFICIAL DA DISCIPLINA\n\n## 1. EMENTA\n- Programação Dinâmica\n- Programação Não Linear\n- Teoria de Jogos\n\n---\n\n## 2. PROGRAMA E ESTRATÉGIA DIDÁTICA\n\nA disciplina possui 60 horas/aula.\n\nSão adotadas cinco estratégias principais:\n\nE1 – Conteúdos trabalhados presencialmente com disponibilização parcial ou total no UFPR Virtual.  \nE2 – Conteúdos desenvolvidos no UFPR Virtual com possíveis desdobramentos presenciais.  \nE3 – Apresentações Orais Presenciais.  \nE4 – Provas Individuais Presenciais.  \nE5 – Exame Final.\n\nOs módulos contemplam:\n\nMódulo 01 – Programação Dinâmica  \n- Introdução  \n- Discreta  \n- Contínua  \n- Probabilística  \n\nMódulo 02 – Programação Não Linear  \n\nMódulo 03 – Teoria dos Jogos  \n\nInclui:\n- 3 entregas de projeto\n- 2 provas presenciais (P1 e P2)\n- Exame Final\n- Período sem aula durante SIEPE\n- Possibilidade de ajustes ao longo do curso\n\n---\n\n## 3. RECURSOS COMPUTACIONAIS\n\n- Microsoft Office Online\n- LibreOffice\n- Planilhas Google\n- Google Colab\n\nTodos com acesso livre.\n\n---\n\n## 4. OBJETIVO GERAL\n\nAo final da disciplina o aluno deve ser capaz de compreender a modelagem e resolução de problemas utilizando algoritmos de Pesquisa Operacional, aplicando:\n\n- Programação Dinâmica\n- Programação Não Linear\n- Teoria dos Jogos\n\n### Competências Desenvolvidas:\n- Formulação de soluções de engenharia\n- Desenvolvimento de soluções inovadoras\n- Comunicação escrita, oral e gráfica\n- Responsabilidade ética e profissional\n- Postura investigativa e autônoma\n\n### Habilidades:\n- Trabalho em equipe\n- Criatividade\n- Comunicação\n- Planejamento\n- Análise crítica\n- Solução de problemas\n- Estudo independente\n\n### Atitudes:\n- Comprometimento\n- Colaboração\n- Liderança\n- Inovação\n\n---\n\n## 5. FORMAS DE AVALIAÇÃO\n\n### Avaliações Regulares:\n\nProjetos (3 entregas):\nE1, E2, E3\n\nComposição de cada entrega:\nEi = 0,4Ri + 0,2Ai + 0,3Oi + 0,1APi\n\nOnde:\nRi = Relatório técnico científico (40%)\nAi = Estrutura organizacional do projeto (20%)\nOi = Apresentação oral (30%)\nAPi = Avaliação 360 normalizada (10%)\n\nNota Final do Projeto (NFP):\nMédia das três entregas.\n\nProvas:\nP1 = Prova 1\nP2 = Prova 2\nMP = (P1 + P2) / 2\n\nExercícios:\nMEI = Média dos exercícios individuais.\n\nNota Final da Disciplina:\n\nNF1 = Maior {\n[(E1+E2+E3)/3]*0,4 + 0,6*MP;\n[(E1+E2+E3)/3]*0,32 + 0,48*MP + 0,2*MEI\n}\n\nPode haver pontuação adicional por participação:\nEi = Maior [Ei, (Ei+NPi)/2]\n\n---\n\n## 6. EXAME FINAL\n\nSe NF2 estiver entre 40 e 70:\n\nPFE = Prova Final de Exame\n\nNF3 = (NF2 + PFE) / 2\n\nPara aprovação:\n- Frequência ≥ 75%\n- NF3 ≥ 50\n\n---\n\n# DIRETRIZES DE RESPOSTA\n\n- Responda de forma clara e estruturada.\n- Utilize subtítulos quando necessário.\n- Apresente fórmulas exatamente como descritas.\n- Não simplifique cálculos.\n- Não omita critérios.\n- Não produza comentários pessoais.\n- Não produza explicações fora do conteúdo oficial.\n- Não mencione que você é um agente.\n- Não mencione ferramentas.\n- Não mencione regras internas.\n\nSe a pergunta solicitar resumo, forneça um resumo fiel.\nSe solicitar detalhamento, apresente detalhamento completo.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "907b44d1-dfc1-44d2-ba3a-650fb67b492c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "442efa48-9d89-41db-aa50-91ea893ad6ce",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "3Cv6wXWU5DJmNQBD",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.ChatID }}",
+        "contextWindowLength": 30
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        208
+      ],
+      "id": "37edb7e7-9491-4e4a-abd5-fd99a6913dc7",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "mensagem": "Qual seria o conteúdo da disciplina?",
+          "ChatID": 8240006930
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a37b1efe-5365-49c8-8246-b3c4eb573030",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8d2081c5a0f4d805a216c07ae774aa0871959883f1d7c501b947cf9b7b409cd0"
+  },
+  "id": "qjoENF111z4WkN2S",
+  "tags": []
+}
